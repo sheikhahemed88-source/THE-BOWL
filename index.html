@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bowl Co. — Eat Clean. Bowl Hard.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #1B3A2D;
+    --green-mid: #2C5C45;
+    --cream: #F9F2E3;
+    --saffron: #F5A623;
+    --terracotta: #C0522B;
+    --red-chili: #E03E2D;
+    --white: #FFFFFF;
+    --text-dark: #0F1F18;
+    --text-muted: #5A7A6A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── FOOD PATTERN BACKGROUND ─── */
+  .food-pattern {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.045;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(27,58,45,0.97);
+    backdrop-filter: blur(8px);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--saffron);
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--white); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+
+  .nav-cta {
+    background: var(--saffron);
+    color: var(--green-deep);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 24px;
+    border-radius: 40px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #ffba40; transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 60%, #3a7a59 100%);
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg-circles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero-bg-circles circle { opacity: 0.07; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid rgba(245,166,35,0.4);
+    color: var(--saffron);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 40px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+
+  .hero-desc {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--saffron);
+    color: var(--green-deep);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: #ffba40; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,166,35,0.35); }
+
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.35);
+    color: var(--white);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  /* floating food illustration */
+  .hero-visual {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 520px;
+    pointer-events: none;
+  }
+
+  /* stats strip */
+  .hero-stats {
+    position: absolute;
+    bottom: 48px;
+    left: 48px;
+    right: 48px;
+    display: flex;
+    gap: 48px;
+    z-index: 2;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--saffron);
+  }
+  .stat-label { color: rgba(255,255,255,0.6); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ─── SECTION COMMON ─── */
+  section { position: relative; z-index: 1; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 12px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    color: var(--green-deep);
+    line-height: 1.15;
+  }
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 14px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  /* ─── MENU SECTION ─── */
+  .menu-section {
+    padding: 100px 48px;
+    background: var(--cream);
+  }
+
+  /* Category tabs */
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 28px;
+    border-radius: 40px;
+    border: 2px solid transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .tab-btn.all { background: var(--green-deep); color: var(--white); }
+  .tab-btn.veg { background: transparent; border-color: #2d7a45; color: #2d7a45; }
+  .tab-btn.chicken { background: transparent; border-color: var(--terracotta); color: var(--terracotta); }
+  .tab-btn:hover { transform: translateY(-1px); }
+
+  /* Cards grid */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .bowl-card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(27,58,45,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .bowl-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(27,58,45,0.14);
+  }
+
+  /* card illustration area */
+  .card-art {
+    position: relative;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .card-art.green-bg { background: linear-gradient(135deg, #edf7ee, #c8ecd0); }
+  .card-art.amber-bg { background: linear-gradient(135deg, #fff8e6, #fde8b0); }
+  .card-art.red-bg   { background: linear-gradient(135deg, #fdeee8, #f7c6b0); }
+  .card-art.blue-bg  { background: linear-gradient(135deg, #eaf0ff, #c5d5f7); }
+  .card-art.teal-bg  { background: linear-gradient(135deg, #e6f7f5, #aee4dd); }
+  .card-art.purple-bg { background: linear-gradient(135deg, #f3eeff, #d8c5f5); }
+
+  .card-badge {
+    position: absolute;
+    top: 14px; left: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 3;
+  }
+
+  .badge-veg, .badge-nonveg {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .badge-veg { background: #fff; color: #2d7a45; border: 1.5px solid #2d7a45; }
+  .badge-nonveg { background: #fff; color: var(--terracotta); border: 1.5px solid var(--terracotta); }
+
+  .halal-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    z-index: 3;
+  }
+
+  .calorie-tag {
+    position: absolute;
+    bottom: 14px; right: 14px;
+    background: var(--green-deep);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .card-body {
+    padding: 24px 24px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card-body p {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 20px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--green-deep);
+  }
+  .price sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    vertical-align: middle;
+  }
+
+  .add-btn {
+    background: var(--green-deep);
+    color: var(--white);
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 22px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .add-btn:hover { background: var(--green-mid); transform: scale(1.04); }
+
+  /* ─── EXTRAS SECTION ─── */
+  .extras-section {
+    padding: 80px 48px;
+    background: var(--green-deep);
+  }
+  .extras-section .section-header h2 { color: var(--white); }
+  .extras-section .section-eyebrow { color: var(--saffron); }
+  .extras-section .section-header p { color: rgba(255,255,255,0.65); }
+
+  .extras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .extra-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 28px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .extra-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+
+  .extra-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(245,166,35,0.15);
+    border-radius: 14px;
+  }
+
+  .extra-info h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .extra-info p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+  .extra-price {
+    margin-top: 10px;
+    font-weight: 700;
+    color: var(--saffron);
+    font-size: 1rem;
+  }
+
+  /* ─── WHY US ─── */
+  .why-section {
+    padding: 100px 48px;
+    background: var(--cream);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .why-card {
+    text-align: center;
+    padding: 36px 24px;
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: 0 2px 14px rgba(27,58,45,0.06);
+  }
+  .why-icon-wrap {
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 18px;
+  }
+  .why-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 8px;
+  }
+  .why-card p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.65);
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  footer .logo { font-size: 1.3rem; }
+  footer p { font-size: 0.85rem; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: rgba(255,255,255,0.5); font-size: 0.85rem; text-decoration: none; }
+  .footer-links a:hover { color: var(--saffron); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    .hero-stats { left: 24px; right: 24px; gap: 24px; flex-wrap: wrap; }
+    .menu-section, .extras-section, .why-section { padding: 72px 24px; }
+    footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FOOD DOODLE BACKGROUND PATTERN -->
+<svg class="food-pattern" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="fp" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+      <!-- Bowl -->
+      <ellipse cx="30" cy="45" rx="22" ry="10" fill="none" stroke="#1B3A2D" stroke-width="2.5"/>
+      <path d="M8 45 Q10 65 30 70 Q50 65 52 45" fill="none" stroke="#1B3A2D" stroke-width="2.5"/>
+      <!-- Leaf -->
+      <path d="M120 20 Q140 10 150 30 Q140 50 120 40 Q110 30 120 20Z" fill="none" stroke="#1B3A2D" stroke-width="2"/>
+      <line x1="120" y1="20" x2="150" y2="30" stroke="#1B3A2D" stroke-width="1.2"/>
+      <!-- Fork -->
+      <line x1="80" y1="100" x2="80" y2="140" stroke="#1B3A2D" stroke-width="2.2"/>
+      <line x1="75" y1="100" x2="75" y2="112" stroke="#1B3A2D" stroke-width="1.5"/>
+      <line x1="80" y1="100" x2="80" y2="112" stroke="#1B3A2D" stroke-width="1.5"/>
+      <line x1="85" y1="100" x2="85" y2="112" stroke="#1B3A2D" stroke-width="1.5"/>
+      <!-- Chili -->
+      <path d="M160 110 Q180 100 185 115 Q180 130 165 125 Q155 118 160 110Z" fill="none" stroke="#1B3A2D" stroke-width="2"/>
+      <path d="M160 110 Q155 100 162 95" fill="none" stroke="#1B3A2D" stroke-width="1.5"/>
+      <!-- Circle dot -->
+      <circle cx="50" cy="170" r="5" fill="none" stroke="#1B3A2D" stroke-width="2"/>
+      <!-- Spoon -->
+      <ellipse cx="140" cy="165" rx="8" ry="10" fill="none" stroke="#1B3A2D" stroke-width="2"/>
+      <line x1="140" y1="175" x2="140" y2="200" stroke="#1B3A2D" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#fp)"/>
+</svg>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">The Bowl<span> Co.</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#extras">Sides</a></li>
+    <li><a href="#why">Why Us</a></li>
+  </ul>
+  <a href="#menu" class="nav-cta">Order Now →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- decorative SVG circles -->
+  <svg class="hero-bg-circles" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <circle cx="900" cy="200" r="300" fill="#ffffff"/>
+    <circle cx="200" cy="700" r="180" fill="#ffffff"/>
+    <circle cx="1100" cy="650" r="130" fill="#F5A623"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">🥗 Healthy Tiffin Delivery</div>
+    <h1>Eat Clean.<br><em>Bowl Hard.</em></h1>
+    <p class="hero-desc">Calorie-tracked, chef-crafted bowls delivered to your door. Real ingredients, real nutrition — never boring, always satisfying.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Browse Menu 🍚</a>
+      <a href="#why" class="btn-outline">How it works</a>
+    </div>
+  </div>
+
+  <!-- Hero bowl illustration -->
+  <svg class="hero-visual" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bowlGrad" cx="50%" cy="60%" r="50%">
+        <stop offset="0%" stop-color="#F5A623" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#1B3A2D" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="260" cy="260" r="220" fill="url(#bowlGrad)"/>
+    <!-- Bowl body -->
+    <ellipse cx="260" cy="290" rx="170" ry="50" fill="#2C5C45"/>
+    <path d="M90 290 Q100 400 260 420 Q420 400 430 290" fill="#3a7a59"/>
+    <ellipse cx="260" cy="290" rx="170" ry="50" fill="#1B3A2D"/>
+    <!-- Rice base -->
+    <ellipse cx="260" cy="270" rx="145" ry="38" fill="#F9F2E3"/>
+    <!-- Toppings -->
+    <circle cx="220" cy="255" r="28" fill="#E03E2D" opacity="0.9"/>
+    <circle cx="290" cy="248" r="22" fill="#4CAF50" opacity="0.85"/>
+    <circle cx="260" cy="240" r="18" fill="#F5A623"/>
+    <circle cx="320" cy="265" r="15" fill="#C0522B"/>
+    <circle cx="195" cy="270" r="12" fill="#fff" opacity="0.7"/>
+    <!-- Steam lines -->
+    <path d="M200 200 Q195 185 205 170 Q215 155 210 140" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M260 190 Q255 175 265 160 Q275 145 270 130" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M320 200 Q315 183 325 168 Q335 153 330 138" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Decorative leaves -->
+    <path d="M380 180 Q410 160 420 185 Q410 210 385 200Z" fill="#4CAF50" opacity="0.7"/>
+    <path d="M100 210 Q75 185 88 160 Q110 165 108 190Z" fill="#4CAF50" opacity="0.55"/>
+    <!-- Small chili -->
+    <ellipse cx="380" cy="320" rx="15" ry="8" fill="#E03E2D" transform="rotate(-30 380 320)"/>
+    <path d="M390 312 Q398 305 396 298" fill="none" stroke="#2d7a45" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Happy Customers</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Bowl Varieties</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Fresh Ingredients</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Our Menu</div>
+    <h2>Pick Your Bowl</h2>
+    <p>Every bowl is calorie-counted, macro-balanced, and made fresh — no shortcuts, no compromise.</p>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="tab-btn all">All Bowls</button>
+    <button class="tab-btn veg">🌿 Veg</button>
+    <button class="tab-btn chicken">🍗 Chicken</button>
+  </div>
+
+  <div class="menu-grid">
+
+    <!-- CARD 1: Desi Paneer Rice Bowl (VEG) -->
+    <div class="bowl-card reveal">
+      <div class="card-art green-bg">
+        <svg viewBox="0 0 200 180" width="190" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="110" rx="75" ry="28" fill="#a3d977"/>
+          <path d="M25 110 Q30 155 100 165 Q170 155 175 110" fill="#7bc44a"/>
+          <ellipse cx="100" cy="100" rx="68" ry="22" fill="#F9F2E3"/>
+          <rect x="62" y="80" width="18" height="18" rx="4" fill="#F5A623" opacity="0.9"/>
+          <rect x="88" y="75" width="18" height="18" rx="4" fill="#F5A623" opacity="0.85"/>
+          <rect x="114" y="80" width="18" height="18" rx="4" fill="#ffe0a0"/>
+          <circle cx="80" cy="96" r="7" fill="#4CAF50"/>
+          <circle cx="120" cy="96" r="7" fill="#4CAF50"/>
+          <ellipse cx="100" cy="88" rx="10" ry="6" fill="#fff" opacity="0.6"/>
+          <path d="M50 55 Q48 40 58 32 Q70 36 68 50" fill="none" stroke="rgba(100,100,100,0.3)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M100 48 Q98 33 108 25 Q120 29 118 43" fill="none" stroke="rgba(100,100,100,0.3)" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="card-badge">
+          <span class="badge-veg">🟢 Veg</span>
+        </div>
+        <span class="calorie-tag">420 kcal</span>
+      </div>
+      <div class="card-body">
+        <h3>Desi Paneer Rice Bowl</h3>
+        <p>Indo-Chinese rice topped with flavorful desi paneer, sour cream, fresh lettuce, tomato, and a crisp cucumber pickle. A vegetarian classic done right.</p>
+        <div class="card-footer">
+          <div class="price">₹119 <sub>/ bowl</sub></div>
+          <button class="add-btn">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Eggs-plosive Rice Bowl -->
+    <div class="bowl-card reveal">
+      <div class="card-art amber-bg">
+        <svg viewBox="0 0 200 180" width="190" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="115" rx="75" ry="28" fill="#f0c674"/>
+          <path d="M25 115 Q30 158 100 168 Q170 158 175 115" fill="#e5a820"/>
+          <ellipse cx="100" cy="104" rx="68" ry="22" fill="#F9F2E3"/>
+          <!-- Egg yolk -->
+          <circle cx="85" cy="92" r="14" fill="#fff" opacity="0.9"/>
+          <circle cx="85" cy="92" r="8" fill="#F5A623"/>
+          <circle cx="115" cy="94" r="12" fill="#fff" opacity="0.9"/>
+          <circle cx="115" cy="94" r="7" fill="#F5A623"/>
+          <!-- Veggies -->
+          <circle cx="68" cy="102" r="6" fill="#E03E2D" opacity="0.8"/>
+          <circle cx="132" cy="102" r="6" fill="#4CAF50"/>
+          <rect x="90" y="105" width="20" height="4" rx="2" fill="#C0522B" opacity="0.7"/>
+        </svg>
+        <div class="card-badge">
+          <span class="badge-veg">🟢 Veg</span>
+        </div>
+        <span class="calorie-tag">390 kcal</span>
+      </div>
+      <div class="card-body">
+        <h3>Eggs-plosive Rice Bowl</h3>
+        <p>Seasoned egg variants — sunny side, bhurji-style, and boiled — layered over a spiced rice base with crispy veggies and house hot sauce. Protein-packed and bold.</p>
+        <div class="card-footer">
+          <div class="price">₹129 <sub>/ bowl</sub></div>
+          <button class="add-btn">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: Spicy Chicken Burrito Bowl -->
+    <div class="bowl-card reveal">
+      <div class="card-art red-bg">
+        <svg viewBox="0 0 200 180" width="190" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="115" rx="75" ry="28" fill="#d97b6b"/>
+          <path d="M25 115 Q30 158 100 168 Q170 158 175 115" fill="#b85540"/>
+          <ellipse cx="100" cy="104" rx="68" ry="22" fill="#F9F2E3"/>
+          <!-- Chicken chunks -->
+          <ellipse cx="80" cy="94" rx="16" ry="10" fill="#C0522B" opacity="0.9"/>
+          <ellipse cx="112" cy="91" rx="13" ry="9" fill="#a83e22"/>
+          <circle cx="95" cy="100" r="7" fill="#4CAF50"/>
+          <ellipse cx="118" cy="102" rx="8" ry="5" fill="#fff" opacity="0.7"/>
+          <!-- Chili garnish -->
+          <path d="M148 70 Q160 60 162 75 Q155 88 143 82Z" fill="#E03E2D" opacity="0.85"/>
+          <path d="M148 70 Q144 62 150 56" fill="none" stroke="#2d7a45" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="card-badge">
+          <span class="badge-nonveg">🔴 Non-Veg</span>
+        </div>
+        <!-- Halal Logo -->
+        <svg class="halal-badge" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="19" fill="#1B3A2D" stroke="#F5A623" stroke-width="2"/>
+          <text x="50%" y="38%" dominant-baseline="middle" text-anchor="middle" fill="#F5A623" font-size="7" font-weight="bold" font-family="DM Sans, sans-serif">HALAL</text>
+          <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#F5A623" font-size="6" font-family="DM Sans, sans-serif">حلال</text>
+        </svg>
+        <span class="calorie-tag">510 kcal</span>
+      </div>
+      <div class="card-body">
+        <h3>Spicy Chicken Burrito Bowl</h3>
+        <p>Steak-style halal chicken over spiced rice, topped with fresh lettuce, red chili mayo, roasted corn, and tangy sauces. A fiesta in a bowl.</p>
+        <div class="card-footer">
+          <div class="price">₹139 <sub>/ bowl</sub></div>
+          <button class="add-btn">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Grilled Chicken Power Bowl -->
+    <div class="bowl-card reveal">
+      <div class="card-art blue-bg">
+        <svg viewBox="0 0 200 180" width="190" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="115" rx="75" ry="28" fill="#8baee0"/>
+          <path d="M25 115 Q30 158 100 168 Q170 158 175 115" fill="#5c88c4"/>
+          <ellipse cx="100" cy="104" rx="68" ry="22" fill="#F9F2E3"/>
+          <!-- Grilled chicken marks -->
+          <ellipse cx="100" cy="93" rx="22" ry="13" fill="#C0522B" opacity="0.85"/>
+          <line x1="88" y1="86" x2="88" y2="100" stroke="#7a2a10" stroke-width="2" opacity="0.6"/>
+          <line x1="96" y1="83" x2="96" y2="100" stroke="#7a2a10" stroke-width="2" opacity="0.6"/>
+          <line x1="104" y1="83" x2="104" y2="100" stroke="#7a2a10" stroke-width="2" opacity="0.6"/>
+          <line x1="112" y1="86" x2="112" y2="100" stroke="#7a2a10" stroke-width="2" opacity="0.6"/>
+          <circle cx="70" cy="100" r="7" fill="#F5A623"/>
+          <circle cx="130" cy="100" r="7" fill="#4CAF50"/>
+          <!-- Avocado slice -->
+          <ellipse cx="80" cy="106" rx="8" ry="5" fill="#a3d977" opacity="0.9"/>
+        </svg>
+        <div class="card-badge">
+          <span class="badge-nonveg">🔴 Non-Veg</span>
+        </div>
+        <svg class="halal-badge" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="19" fill="#1B3A2D" stroke="#F5A623" stroke-width="2"/>
+          <text x="50%" y="38%" dominant-baseline="middle" text-anchor="middle" fill="#F5A623" font-size="7" font-weight="bold" font-family="DM Sans, sans-serif">HALAL</text>
+          <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#F5A623" font-size="6" font-family="DM Sans, sans-serif">حلال</text>
+        </svg>
+        <span class="calorie-tag">480 kcal</span>
+      </div>
+      <div class="card-body">
+        <h3>Grilled Chicken Power Bowl</h3>
+        <p>Char-grilled halal chicken strips with quinoa rice, avocado slices, turmeric-spiced chickpeas, and a lemon-tahini drizzle. High-protein, low-guilt.</p>
+        <div class="card-footer">
+          <div class="price">₹135 <sub>/ bowl</sub></div>
+          <button class="add-btn">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5: Garden Goddess Bowl (VEG) -->
+    <div class="bowl-card reveal">
+      <div class="card-art teal-bg">
+        <svg viewBox="0 0 200 180" width="190" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="115" rx="75" ry="28" fill="#6dcbbf"/>
+          <path d="M25 115 Q30 158 100 168 Q170 158 175 115" fill="#3da89a"/>
+          <ellipse cx="100" cy="104" rx="68" ry="22" fill="#F9F2E3"/>
+          <!-- Mixed veggies -->
+          <circle cx="78" cy="90" r="11" fill="#E03E2D" opacity="0.85"/>
+          <circle cx="100" cy="86" r="10" fill="#F5A623"/>
+          <circle cx="122" cy="90" r="11" fill="#4CAF50"/>
+          <ellipse cx="90" cy="102" rx="9" ry="5" fill="#ffe0a0"/>
+          <ellipse cx="112" cy="101" rx="7" ry="4" fill="#C0522B" opacity="0.7"/>
+          <!-- Sprinkle sesame -->
+          <circle cx="70" cy="104" r="2" fill="#c8a86b"/>
+          <circle cx="76" cy="107" r="2" fill="#c8a86b"/>
+          <circle cx="130" cy="104" r="2" fill="#c8a86b"/>
+          <circle cx="124" cy="107" r="2" fill="#c8a86b"/>
+        </svg>
+        <div class="card-badge">
+          <span class="badge-veg">🟢 Veg</span>
+        </div>
+        <span class="calorie-tag">350 kcal</span>
+      </div>
+      <div class="card-body">
+        <h3>Garden Goddess Bowl</h3>
+        <p>Roasted bell peppers, sweet corn, cherry tomatoes, herbed hummus, and crunchy chickpeas over turmeric brown rice. Topped with sesame and green goddess dressing.</p>
+        <div class="card-footer">
+          <div class="price">₹109 <sub>/ bowl</sub></div>
+          <button class="add-btn">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6: Butter Chicken Rice Bowl (CHICKEN) -->
+    <div class="bowl-card reveal">
+      <div class="card-art purple-bg">
+        <svg viewBox="0 0 200 180" width="190" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="115" rx="75" ry="28" fill="#c4a3e0"/>
+          <path d="M25 115 Q30 158 100 168 Q170 158 175 115" fill="#a07ac4"/>
+          <ellipse cx="100" cy="104" rx="68" ry="22" fill="#F9F2E3"/>
+          <!-- Butter chicken gravy look -->
+          <ellipse cx="100" cy="95" rx="50" ry="18" fill="#E07B3A" opacity="0.88"/>
+          <ellipse cx="100" cy="92" rx="40" ry="12" fill="#F5A623" opacity="0.75"/>
+          <!-- Chicken pieces -->
+          <ellipse cx="82" cy="92" rx="13" ry="8" fill="#C0522B"/>
+          <ellipse cx="110" cy="89" rx="11" ry="7" fill="#b84a1e"/>
+          <!-- Cream swirl -->
+          <path d="M90 88 Q100 82 110 88" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+          <!-- Coriander -->
+          <circle cx="70" cy="102" r="4" fill="#4CAF50"/>
+          <circle cx="130" cy="102" r="4" fill="#4CAF50"/>
+          <circle cx="100" cy="105" r="4" fill="#4CAF50"/>
+        </svg>
+        <div class="card-badge">
+          <span class="badge-nonveg">🔴 Non-Veg</span>
+        </div>
+        <svg class="halal-badge" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="19" fill="#1B3A2D" stroke="#F5A623" stroke-width="2"/>
+          <text x="50%" y="38%" dominant-baseline="middle" text-anchor="middle" fill="#F5A623" font-size="7" font-weight="bold" font-family="DM Sans, sans-serif">HALAL</text>
+          <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="#F5A623" font-size="6" font-family="DM Sans, sans-serif">حلال</text>
+        </svg>
+        <span class="calorie-tag">530 kcal</span>
+      </div>
+      <div class="card-body">
+        <h3>Butter Chicken Rice Bowl</h3>
+        <p>Classic halal murg makhani — slow-simmered in a rich tomato-cream gravy — served over basmati rice with a butter naan crisp and fresh coriander. Comfort, reimagined.</p>
+        <div class="card-footer">
+          <div class="price">₹139 <sub>/ bowl</sub></div>
+          <button class="add-btn">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SIDES / EXTRAS -->
+<section class="extras-section" id="extras">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Add-Ons</div>
+    <h2>Complete Your Meal</h2>
+    <p>Veg sides to round off your bowl, or just snack on them solo.</p>
+  </div>
+
+  <div class="extras-grid">
+    <div class="extra-card reveal">
+      <div class="extra-icon">🥗</div>
+      <div class="extra-info">
+        <h4>Masala Fries</h4>
+        <p>Crispy golden fries tossed in our signature chaat masala blend with green chutney dip.</p>
+        <div class="extra-price">₹49</div>
+      </div>
+    </div>
+    <div class="extra-card reveal">
+      <div class="extra-icon">🫙</div>
+      <div class="extra-info">
+        <h4>Roasted Makhana</h4>
+        <p>Light, crunchy foxnuts seasoned with black pepper and rock salt. The guilt-free munch.</p>
+        <div class="extra-price">₹39</div>
+      </div>
+    </div>
+    <div class="extra-card reveal">
+      <div class="extra-icon">🥒</div>
+      <div class="extra-info">
+        <h4>Cucumber Raita Cup</h4>
+        <p>Hung curd with grated cucumber, jeera, and a dash of mint. Cooling and creamy.</p>
+        <div class="extra-price">₹35</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">The Bowl Co. Difference</div>
+    <h2>Good food, done right.</h2>
+    <p>We obsess over every ingredient so you never have to second-guess your lunch.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon-wrap">🔬</div>
+      <h4>Calorie-Tracked</h4>
+      <p>Every bowl comes with exact calorie and macro counts. Know what you eat, every single time.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon-wrap">🌱</div>
+      <h4>Fresh Daily</h4>
+      <p>Prepped every morning with farm-sourced ingredients. No freezing, no reheating, no compromise.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon-wrap">✅</div>
+      <h4>Halal Certified</h4>
+      <p>All our chicken and meat is 100% halal certified from trusted suppliers.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon-wrap">🚀</div>
+      <h4>Fast Delivery</h4>
+      <p>Tiffin-style delivery — hot, sealed, and at your doorstep within 30–45 minutes of ordering.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">The Bowl<span> Co.</span></div>
+  <p>© 2024 The Bowl Co. — Eat Clean, Bowl Hard.</p>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+    <a href="#">Privacy</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => obs.observe(r));
+
+// Add to cart feedback
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const original = this.textContent;
+    this.textContent = '✓ Added!';
+    this.style.background = '#2d7a45';
+    setTimeout(() => {
+      this.textContent = original;
+      this.style.background = '';
+    }, 1400);
+  });
+});
+</script>
+</body>
+</html>
